@@ -1,24 +1,71 @@
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+dist-ssr/
+build/
+
+# Deployment
+.vercel/
+
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Environment variables
+.env
+.env.*
+!.env.example
 *.local
 
-# Editor directories and files
+# TypeScript
+*.tsbuildinfo
+
+# Supabase local runtime files
+.supabase/
+supabase/.branches/
+supabase/.temp/
+
+# Cache
+.npm/
+.vite/
+.eslintcache
+.cache/
+
+# Testing
+coverage/
+playwright-report/
+blob-report/
+test-results/
+
+# Tooling temporary files
+vite.config.ts.timestamp*
+vitest.config.ts.timestamp*
+
+# IDE / Editor
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
+
+# temporary files
 *.sw?
+*.tmp
+*.temp
+
+# Backup files
+**/*.backup.*
+**/*.back.*
+
+# Node REPL
+.node_repl_history

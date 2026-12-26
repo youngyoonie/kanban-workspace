@@ -1,0 +1,223 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@font-face {
+  font-family: "Pretendard";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------- */
+/* 1. Tailwind Theme Mapping */
+/* ------------------------- */
+@theme inline {
+  /* typography */
+  --font-sans: "Pretendard", system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* base */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* surfaces */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* primary */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* state */
+  --color-destructive: var(--destructive);
+
+  /* borders */
+  --color-input: var(--input);
+  --color-border: var(--border);
+
+  /* radius */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* focus */
+  --color-ring: var(--ring);
+
+  /* sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ------------------------- */
+/* 2. Default Theme Tokens (Light) */
+/* ------------------------- */
+:root {
+  color-scheme: light;
+
+  --radius: 0.625rem;
+
+  /* base */
+  --background: oklch(0.99 0.0033 214);
+  --foreground: oklch(0.145 0 0);
+
+  /* surfaces */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* primary */
+  --primary: oklch(0.5 0.07 245);
+  --primary-foreground: oklch(0.97 0.014 254);
+
+  /* secondary */
+  --secondary: oklch(0.91 0.022 243);
+  --secondary-foreground: oklch(0.21 0.006 285);
+
+  /* muted */
+  --muted: oklch(0.95 0.012 240);
+  --muted-foreground: oklch(0.49 0.025 255);
+
+  /* accent */
+  --accent: oklch(0.92 0.035 245);
+  --accent-foreground: oklch(0.3 0.05 255);
+
+  /* state */
+  --destructive: oklch(0.49 0.17 29);
+
+  /* borders */
+  --border: oklch(0.87 0.018 240);
+  --input: oklch(0.6 0.025 245);
+
+  /* focus */
+  --ring: oklch(0.58 0.12 250);
+
+  /* sidebar */
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* ------------------------- */
+/* 3. Dark Theme Overrides */
+/* ------------------------- */
+.dark {
+  color-scheme: dark;
+
+  /* base */
+  --background: oklch(0.2 0.018 255);
+  --foreground: oklch(0.95 0.009 240);
+
+  /* surfaces */
+  --card: oklch(0.25 0.022 255);
+  --card-foreground: oklch(0.95 0.009 240);
+
+  --popover: oklch(0.29 0.025 255);
+  --popover-foreground: oklch(0.95 0.009 240);
+
+  /* primary */
+  --primary: oklch(0.78 0.07 245);
+  --primary-foreground: oklch(0.23 0.05 255);
+
+  /* secondary */
+  --secondary: oklch(0.31 0.025 255);
+  --secondary-foreground: oklch(0.93 0.012 240);
+
+  /* muted */
+  --muted: oklch(0.28 0.02 255);
+  --muted-foreground: oklch(0.73 0.025 245);
+
+  /* accent */
+  --accent: oklch(0.34 0.05 250);
+  --accent-foreground: oklch(0.97 0.014 254);
+
+  /* state */
+  --destructive: oklch(0.75 0.15 26);
+
+  /* borders */
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(0.64 0.025 245);
+
+  /* focus */
+  --ring: oklch(0.75 0.1 245);
+
+  /* sidebar */
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+/* ------------------------- */
+/* 4. Base Styles */
+/* ------------------------- */
+@layer base {
+  #root {
+    min-height: 100dvh;
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not(:disabled):not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
